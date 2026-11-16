@@ -40,9 +40,13 @@ echo -e "Setting up wallpaper"
 backup_file "$HOME/Pictures/wp.jpg"
 sudo ln -s "${dir}/style/wp.jpg" "$HOME/Pictures/wp.jpg"
 
-xfconf-query -c xfce4-desktop -l | grep last-image | while read monitor; do
+# Forcibly set on all attached wallpapers
+echo "$(xrandr | grep connected | grep -v -e disconnected -e "^e" | awk '{print "/backdrop/screen0/monitor" $1 "/workspace0/last-image"}' && xfconf-query -c xfce4-desktop -l | grep last-image)" | sort | uniq | while read monitor; do
     xfconf-query --channel xfce4-desktop --property "$monitor" -n -t string -s "$HOME/Pictures/wp.jpg"
 done
+
+# Set wallpaper on lightdm greeter
+echo -e "\nbackground = $HOME/Pictures/wp.jpg" >> /etc/lightdm/lightdm-gtk-greeter.conf
 
 # Turning off screensaver and locking after time
 echo -e "Turning off screensaver and locking after timeout"
@@ -100,4 +104,4 @@ cd "$dir"
 echo -e "Finished"
 echo -e "Remember to update and upgrade"
 echo -e "[-] Equipping changes"
-source "$HOME/.zshrc" && source "$HOME/.zsh_prompt_script" || zsh
+source "$HOME/.zshrc" && source "$HOME/.zsh_prompt_script" && exec $SHELL || zsh

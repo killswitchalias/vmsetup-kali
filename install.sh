@@ -46,7 +46,7 @@ echo "$(xrandr | grep connected | grep -v -e disconnected -e "^e" | awk '{print 
 done
 
 # Set wallpaper on lightdm greeter
-echo -e "\nbackground = $HOME/Pictures/wp.jpg" >> /etc/lightdm/lightdm-gtk-greeter.conf
+echo -e "\nbackground = $HOME/Pictures/wp.jpg" | sudo tee -a /etc/lightdm/lightdm-gtk-greeter.conf
 
 # Turning off screensaver and locking after time
 echo -e "Turning off screensaver and locking after timeout"
@@ -104,4 +104,4 @@ cd "$dir"
 echo -e "Finished"
 echo -e "Remember to update and upgrade"
 echo -e "[-] Equipping changes"
-source "$HOME/.zshrc" && source "$HOME/.zsh_prompt_script" && exec $SHELL || zsh
+exec $SHELL || zsh
